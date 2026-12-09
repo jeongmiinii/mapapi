@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <meta
+      name="description"
+      content="출발지와 도착지를 검색하고 두 장소 사이의 거리를 확인하세요."
+    />
+    <title>어디까지? — 장소 사이 거리 계산</title>
+    <link rel="preconnect" href="https://nominatim.openstreetmap.org" />
+    <link rel="preconnect" href="https://router.project-osrm.org" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="어디까지? 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 24.5 13.5 8l5 11 3-6 4.5 11.5H7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <circle cx="7" cy="24.5" r="2.5" fill="currentColor" />
+              <circle cx="26" cy="24.5" r="2.5" fill="currentColor" />
+            </svg>
+          </span>
+          <span>어디까지<span class="brand-period">?</span></span>
+        </a>
+        <span class="topbar-note">장소 사이의 거리를 찾아보세요</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> EASY DISTANCE FINDER</div>
+        <h1 id="page-title">어디에서<br /><span>어디까지</span> 가세요?</h1>
+        <p class="hero-copy">장소를 검색하면 두 곳 사이의 거리를 알려드려요.</p>
+      </section>
+
+      <section class="search-card" aria-label="출발지와 도착지 검색">
+        <form id="route-form">
+          <div class="location-field">
+            <span class="field-marker start-marker" aria-hidden="true"></span>
+            <label for="start-input">출발지</label>
+            <div class="input-row">
+              <input
+                id="start-input"
+                name="start"
+                type="search"
+                placeholder="예: 서울역"
+                autocomplete="off"
+                required
+              />
+              <button class="search-button" type="button" data-search="start" aria-label="출발지 검색">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4 4" /></svg>
+              </button>
+            </div>
+            <div class="suggestions" id="start-results" role="listbox" aria-label="출발지 검색 결과" hidden></div>
+            <p class="selected-place" id="start-selected" aria-live="polite"></p>
+          </div>
+
+          <div class="route-connector" aria-hidden="true"><span></span></div>
+
+          <div class="location-field">
+            <span class="field-marker end-marker" aria-hidden="true"></span>
+            <label for="end-input">도착지</label>
+            <div class="input-row">
+              <input
+                id="end-input"
+                name="end"
+                type="search"
+                placeholder="예: 부산역"
+                autocomplete="off"
+                required
+              />
+              <button class="search-button" type="button" data-search="end" aria-label="도착지 검색">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4 4" /></svg>
+              </button>
+            </div>
+            <div class="suggestions" id="end-results" role="listbox" aria-label="도착지 검색 결과" hidden></div>
+            <p class="selected-place" id="end-selected" aria-live="polite"></p>
+          </div>
+
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="calculate-button" id="calculate-button" type="submit">
+            <span>거리 확인하기</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </button>
+        </form>
+
+        <section class="result-card" id="result-card" aria-live="polite" hidden>
+          <div class="result-heading"><span class="result-icon" aria-hidden="true">↗</span> 두 장소 사이의 거리</div>
+          <p class="distance" id="distance-value"></p>
+          <p class="route-summary" id="route-summary"></p>
+          <a class="map-link" id="map-link" href="#" target="_blank" rel="noopener noreferrer">
+            <span>지도에서 보기</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+          </a>
+        </section>
+      </section>
+
+      <p class="attribution">
+        장소 검색: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+        · 경로 안내: <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a>
+      </p>
+      <footer>검색 결과와 경로는 참고용이며 실제 도로 상황과 다를 수 있어요.</footer>
+    </main>
+  </body>
+</html>
